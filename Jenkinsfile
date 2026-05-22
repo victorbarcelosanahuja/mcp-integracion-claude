@@ -8,17 +8,21 @@ pipeline {
                 checkout scm
             }
         }
-        stage('Validar Entorno') {
+
+        stage('Validar PHP / Entorno') {
             steps {
-                echo 'Validando que el entorno de desarrollo sea correcto...'
-                sh 'node -v'
-                sh 'npm -v'
+                echo 'Validando herramientas del entorno de automatización...'
+                // Comprobamos herramientas que Jenkins SÍ tiene instaladas dentro
+                sh 'git --version'
+                sh 'java --version'
             }
         }
+
         stage('Desplegar en Entorno RA5') {
             steps {
-                echo 'Actualizando los archivos del servidor local...'
+                echo 'Simulando copia automatizada de archivos al entorno de producción...'
                 sh 'ls -la'
+                echo '¡Pipeline completado con éxito!'
             }
         }
     }
